@@ -14,7 +14,6 @@ st.set_page_config(page_title="Alpha Pack BI", page_icon="📊", layout="wide",
                    initial_sidebar_state="expanded")
 
 TEAL = "#0D9488"
-NAVY = "#0F172A"
 PRODUCT_COLORS = {"Starter": TEAL, "Boost": "#3B82F6", "Advance": "#64748B", "Premium": "#D97706"}
 RISK_COLORS = {"Low": TEAL, "Medium": "#D97706", "High": "#DC2626"}
 AGE_ORDER = ["1–7 days", "8–14 days", "15–30 days", "31+ days"]
@@ -23,18 +22,17 @@ TARGETS = {"on_time_rate": (75, "higher"), "collection_rate": (85, "higher"), "p
 
 st.markdown("""
 <style>
-.stApp {background: #F1F5F9;}
 .block-container {padding: 1.6rem 2rem 2rem; max-width: 1600px;}
 [data-testid="stSidebar"] {background: #0F172A;}
 [data-testid="stSidebar"] p, [data-testid="stSidebar"] span,
 [data-testid="stSidebar"] label, [data-testid="stSidebar"] h2 {color: #E2E8F0 !important;}
 [data-testid="stSidebar"] [role="radiogroup"] label {padding: 10px 6px;}
-[data-testid="stMetric"] {background: #FFFFFF; border: 1px solid #E2E8F0;
+[data-testid="stMetric"] {border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
     border-radius: 10px; padding: 13px 14px; min-height: 110px;}
-[data-testid="stMetricValue"] {font-size: 1.55rem; font-weight: 700; color: #0F172A;}
-[data-testid="stVerticalBlockBorderWrapper"] {background: white; border-radius: 10px;}
-div[data-testid="stMarkdownContainer"] h1 {font-size: 1.9rem; color: #0F172A;}
-div[data-testid="stMarkdownContainer"] h3 {font-size: 1.05rem; color: #0F172A;}
+[data-testid="stMetricValue"] {font-size: 1.55rem; font-weight: 700;}
+[data-testid="stVerticalBlockBorderWrapper"] {border-radius: 10px;}
+div[data-testid="stMarkdownContainer"] h1 {font-size: 1.9rem;}
+div[data-testid="stMarkdownContainer"] h3 {font-size: 1.05rem;}
 </style>
 """, unsafe_allow_html=True)
 
@@ -86,17 +84,15 @@ def target_delta(value, key):
 
 def style(fig, height=285):
     fig.update_layout(
-        template="plotly_white", height=height, margin=dict(l=10, r=12, t=12, b=12),
-        font=dict(family="Inter, Arial, sans-serif", size=12, color=NAVY),
-        paper_bgcolor="#FFFFFF", plot_bgcolor="#FFFFFF",
-        legend=dict(orientation="h", x=0, y=-0.18),
-        hoverlabel=dict(bgcolor="#FFFFFF", font_color=NAVY)
+        height=height, margin=dict(l=10, r=12, t=12, b=12),
+        font=dict(family="Inter, Arial, sans-serif", size=12),
+        legend=dict(orientation="h", x=0, y=-0.18)
     )
     return fig
 
 
 def chart(fig, height=285):
-    st.plotly_chart(style(fig, height), width="stretch", config={"displayModeBar": False}, theme=None)
+    st.plotly_chart(style(fig, height), width="stretch", config={"displayModeBar": False}, theme="streamlit")
 
 
 def metrics(items):
