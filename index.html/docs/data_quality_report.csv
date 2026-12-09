@@ -1,0 +1,5 @@
+table,raw_rows,cleaned_rows,duplicates_removed,missing_values,validation
+loans,50000,50000,0,0,Passed
+payments,72807,72807,0,0,Passed
+products,4,4,0,0,Passed
+segments,2,2,0,0,Passed
